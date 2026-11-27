@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel do Estudante - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <!-- Fundo escuro para menu no telemóvel -->
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <!-- Menu Lateral -->
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="#" class="item-menu ativo"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="#" class="item-menu"
+            ><span class="simbolo">±</span> Exercícios</a
+          >
+          <a href="simulados.html" class="item-menu"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <!-- Barra Superior -->
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Pesquisar conteúdos, matérias..." />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="conteudo">
+      <!-- Saudação -->
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">SEXTA-FEIRA, 27 DE NOVEMBRO</span>
+          <h1>Olá, <span class="destaque">Gilberto!</span> Bom estudo.</h1>
+          <p>
+            Estás no caminho certo. Continua a manter o teu ritmo esta semana.
+          </p>
+        </div>
+        <a href="#" class="botao-principal">Continuar a estudar →</a>
+      </section>
+
+      <!-- 4 Cartões de Resumo -->
+      <section class="grade-resumo">
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-azul">◫</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Simulados concluídos</span>
+            <strong class="valor">12</strong>
+            <span class="detalhe-verde">+3 este mês</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-verde">▥</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Média geral</span>
+            <strong class="valor">15,6</strong>
+            <span class="detalhe-verde">+1,2 pontos</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-roxo">▤</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Matérias em estudo</span>
+            <strong class="valor">4</strong>
+            <span class="detalhe-cinza">de 6 disponíveis</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-laranja">✦</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Sequência de estudo</span>
+            <strong class="valor">7 dias</strong>
+            <span class="detalhe-cinza">Recorde: 12 dias</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meio: Desempenho + Progresso -->
+      <section class="grade-meio">
+        <!-- Gráfico Semanal -->
+        <div class="painel-branco">
+          <div class="topo-painel">
+            <div>
+              <h3>Desempenho semanal</h3>
+              <p>A tua evolução nos últimos 7 dias</p>
+            </div>
+            <select class="seletor-periodo">
+              <option>Esta semana</option>
+              <option>Semana passada</option>
+            </select>
+          </div>
+
+          <!-- Gráfico limpo sem SVG (usando barras finas + pontos) -->
+          <div class="area-grafico">
+            <div class="eixo-y">
+              <span>20</span>
+              <span>15</span>
+              <span>10</span>
+              <span>5</span>
+              <span>0</span>
+            </div>
+            <div class="colunas-dias">
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 2%"></div>
+                <span>Seg</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 42%"></div>
+                <span>Ter</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 38%"></div>
+                <span>Qua</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 58%"></div>
+                <span>Qui</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 55%"></div>
+                <span>Sex</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave" style="height: 75%"></div>
+                <span>Sáb</span>
+              </div>
+              <div class="coluna-dia">
+                <div class="barra-suave hoje" style="height: 88%"></div>
+                <span>Dom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progresso por Matéria -->
+        <div class="painel-branco">
+          <div class="topo-painel">
+            <div>
+              <h3>Progresso por matéria</h3>
+              <p>Visão geral dos conteúdos</p>
+            </div>
+            <a href="#" class="link-azul">Ver detalhes</a>
+          </div>
+
+          <div class="lista-progresso">
+            <div class="item-materia">
+              <div class="linha-materia">
+                <span><i class="etiqueta-mat fundo-azul">±</i> Matemática</span>
+                <strong>72%</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" style="width: 72%"></div>
+              </div>
+            </div>
+
+            <div class="item-materia">
+              <div class="linha-materia">
+                <span><i class="etiqueta-mat fundo-roxo">⚛</i> Física</span>
+                <strong>48%</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" style="width: 48%"></div>
+              </div>
+            </div>
+
+            <div class="item-materia">
+              <div class="linha-materia">
+                <span><i class="etiqueta-mat fundo-verde">⚗</i> Química</span>
+                <strong>31%</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" style="width: 31%"></div>
+              </div>
+            </div>
+
+            <div class="item-materia">
+              <div class="linha-materia">
+                <span
+                  ><i class="etiqueta-mat fundo-laranja">文</i> Português</span
+                >
+                <strong>64%</strong>
+              </div>
+              <div class="trilho-barra">
+                <div class="preenchimento-barra" style="width: 64%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Atividade Recente + Cartão Azul de Recomendação -->
+      <section class="grade-base">
+        <div class="painel-branco">
+          <div class="topo-painel">
+            <div>
+              <h3>Atividade recente</h3>
+              <p>O que fizeste por último</p>
+            </div>
+          </div>
+
+          <div class="lista-atividades">
+            <div class="item-atividade">
+              <div class="atividade-esquerda">
+                <div class="icone-atividade fundo-verde">✓</div>
+                <div>
+                  <strong>Simulado de Matemática</strong>
+                  <span>Concluído com 80% • Há 2h</span>
+                </div>
+              </div>
+              <span class="nota-atividade">16/20</span>
+            </div>
+
+            <div class="item-atividade">
+              <div class="atividade-esquerda">
+                <div class="icone-atividade fundo-azul">▤</div>
+                <div>
+                  <strong>Funções quadráticas</strong>
+                  <span>Conteúdo estudado • Ontem</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="item-atividade">
+              <div class="atividade-esquerda">
+                <div class="icone-atividade fundo-laranja">◈</div>
+                <div>
+                  <strong>Revisão: Cinemática</strong>
+                  <span>6 exercícios resolvidos • Ontem</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Cartão Azul de Recomendação -->
+        <div class="cartao-recomendacao">
+          <div>
+            <div class="icone-recomendacao">◈</div>
+            <span class="etiqueta-recomendacao">RECOMENDAÇÃO PARA TI</span>
+            <h3>Revê funções exponenciais</h3>
+            <p>
+              Identificámos este tópico como oportunidade de melhoria com base
+              nos teus últimos resultados.
+            </p>
+          </div>
+          <a href="#" class="link-recomendacao">Começar revisão →</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+    </script>
+  </body>
+</html>

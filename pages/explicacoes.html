@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explicações - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="dashboard.html" class="item-menu"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="simulados.html" class="item-menu"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu ativo"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input
+            type="text"
+            placeholder="Pesquisar explicações ou tópicos..."
+          />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">APRENDIZAGEM GUIADA</span>
+          <h1>Explicações e resoluções</h1>
+          <p>
+            Revê resoluções passo a passo de questões frequentes nos exames de
+            acesso.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filtros -->
+      <section class="barra-filtros">
+        <select
+          id="filtro-exp"
+          class="seletor-filtro"
+          onchange="filtrarExplicacoes()"
+        >
+          <option value="todas">Todas as matérias</option>
+          <option value="matematica">Matemática</option>
+          <option value="fisica">Física</option>
+          <option value="quimica">Química</option>
+          <option value="portugues">Português</option>
+        </select>
+      </section>
+
+      <!-- Lista de Explicações -->
+      <section class="lista-explicacoes">
+        <!-- Item 1 -->
+        <div class="cartao-explicacao" data-materia="matematica">
+          <div class="topo-explicacao">
+            <div>
+              <span class="categoria-simulado">MATEMÁTICA • FUNÇÕES</span>
+              <h3>Como encontrar o domínio de uma função logarítmica</h3>
+            </div>
+            <button
+              type="button"
+              class="botao-ver-passo"
+              onclick="alternarPasso(this)"
+            >
+              Ver resolução ↓
+            </button>
+          </div>
+
+          <div class="conteudo-passo">
+            <p>
+              <strong>Enunciado:</strong> Determina o domínio da função f(x) =
+              log₂(x - 3).
+            </p>
+            <div class="bloco-resolucao">
+              <p>
+                <strong>Passo 1:</strong> A condição de existência de um
+                logaritmo exige que o logaritmando seja estritamente maior que
+                zero.
+              </p>
+              <p>
+                <strong>Passo 2:</strong> Montamos a inequação: x - 3 &gt; 0
+              </p>
+              <p>
+                <strong>Passo 3:</strong> Isolamos o x: x &gt; 3. Logo, D = ]3,
+                +∞[.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="cartao-explicacao" data-materia="fisica">
+          <div class="topo-explicacao">
+            <div>
+              <span class="categoria-simulado">FÍSICA • CINEMÁTICA</span>
+              <h3>
+                Diferença entre Movimento Uniforme (MU) e Uniformemente Variado
+                (MUV)
+              </h3>
+            </div>
+            <button
+              type="button"
+              class="botao-ver-passo"
+              onclick="alternarPasso(this)"
+            >
+              Ver resolução ↓
+            </button>
+          </div>
+
+          <div class="conteudo-passo">
+            <p><strong>Resumo prático:</strong></p>
+            <div class="bloco-resolucao">
+              <p>
+                <strong>No MU:</strong> A velocidade é constante e a aceleração
+                é nula (a = 0). Fórmula: S = S₀ + v·t.
+              </p>
+              <p>
+                <strong>No MUV:</strong> A velocidade varia de forma constante
+                porque existe uma aceleração diferente de zero. Fórmula: v = v₀
+                + a·t.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="cartao-explicacao" data-materia="portugues">
+          <div class="topo-explicacao">
+            <div>
+              <span class="categoria-simulado">PORTUGUÊS • GRAMÁTICA</span>
+              <h3>Uso correto da crase antes de nomes de lugares</h3>
+            </div>
+            <button
+              type="button"
+              class="botao-ver-passo"
+              onclick="alternarPasso(this)"
+            >
+              Ver resolução ↓
+            </button>
+          </div>
+
+          <div class="conteudo-passo">
+            <p>
+              <strong>Regra prática:</strong> Substitui o verbo por "voltar".
+            </p>
+            <div class="bloco-resolucao">
+              <p>
+                Se disseres "Volto <strong>da</strong>...", leva crase (Ex: Vou
+                à Huíla — Volto da Huíla).
+              </p>
+              <p>
+                Se disseres "Volto <strong>de</strong>...", não leva crase (Ex:
+                Vou a Luanda — Volto de Luanda).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+
+      function alternarPasso(botao) {
+        const cartao = botao.closest(".cartao-explicacao");
+        const caixa = cartao.querySelector(".conteudo-passo");
+
+        if (caixa.style.display === "block") {
+          caixa.style.display = "none";
+          botao.textContent = "Ver resolução ↓";
+        } else {
+          caixa.style.display = "block";
+          botao.textContent = "Fechar ↑";
+        }
+      }
+
+      function filtrarExplicacoes() {
+        const mat = document.getElementById("filtro-exp").value;
+        const itens = document.querySelectorAll(".cartao-explicacao");
+
+        itens.forEach(function (item) {
+          if (mat === "todas" || item.getAttribute("data-materia") === mat) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

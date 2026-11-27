@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realizar Simulado - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <!-- Barra Superior da Prova -->
+    <header class="topo-prova">
+      <div class="prova-titulo">
+        <a href="simulados.html" class="botao-voltar">← Sair</a>
+        <div>
+          <span class="categoria-simulado">MATEMÁTICA</span>
+          <strong>Simulado geral de Matemática</strong>
+        </div>
+      </div>
+
+      <div class="prova-controles">
+        <div class="caixa-tempo">
+          <span>◷</span>
+          <strong id="cronometro">45:00</strong>
+        </div>
+        <button type="button" class="botao-entregar" onclick="finalizarProva()">
+          Entregar prova
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal da Prova -->
+    <main class="container-prova">
+      <!-- Coluna da Pergunta -->
+      <section class="painel-questao">
+        <div class="cabecalho-questao">
+          <span id="numero-questao" class="etiqueta-questao"
+            >Questão 1 de 4</span
+          >
+          <span class="etiqueta-tema">Álgebra e Funções</span>
+        </div>
+
+        <h2 id="texto-pergunta" class="enunciado-pergunta">
+          Carregando pergunta...
+        </h2>
+
+        <div id="lista-opcoes" class="lista-opcoes">
+          <!-- As opções A, B, C, D são inseridas aqui pelo JS -->
+        </div>
+
+        <div class="rodape-questao">
+          <button
+            type="button"
+            id="btn-anterior"
+            class="botao-secundario"
+            onclick="mudarQuestao(-1)"
+          >
+            ← Anterior
+          </button>
+          <button
+            type="button"
+            id="btn-proxima"
+            class="botao-principal"
+            onclick="mudarQuestao(1)"
+          >
+            Próxima →
+          </button>
+        </div>
+      </section>
+
+      <!-- Coluna Lateral: Mapa das Questões -->
+      <aside class="painel-navegacao">
+        <h3>Mapa de questões</h3>
+        <p>Clica num número para saltar</p>
+
+        <div id="grade-numeros" class="grade-numeros">
+          <!-- Botões 1, 2, 3, 4 gerados pelo JS -->
+        </div>
+
+        <div class="legenda-mapa">
+          <div><span class="bolinha atual"></span> Atual</div>
+          <div><span class="bolinha respondida"></span> Respondida</div>
+          <div><span class="bolinha"></span> Por responder</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal de Resultado Final -->
+    <div id="modal-resultado" class="fundo-resultado">
+      <div class="caixa-resultado">
+        <div class="icone-resultado">✓</div>
+        <h2>Simulado concluído!</h2>
+        <p id="resumo-acertos">Acertaste X de Y questões.</p>
+
+        <div class="nota-final">
+          <span>A tua classificação</span>
+          <strong id="nota-valores">0 / 20 valores</strong>
+        </div>
+
+        <div class="botoes-resultado">
+          <a href="simulados.html" class="botao-principal"
+            >Voltar aos simulados</a
+          >
+          <a href="dashboard.html" class="botao-secundario"
+            >Ir para visão geral</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Lista de questões do simulado (depois virão da base de dados PHP/MySQL)
+      const questoes = [
+        {
+          tema: "Álgebra e Funções",
+          pergunta:
+            "Qual é o conjunto-solução da equação 2x² - 8 = 0 no conjunto dos números reais?",
+          opcoes: ["S = {-2, 2}", "S = {2}", "S = {-4, 4}", "S = {0, 4}"],
+          correta: 0,
+        },
+        {
+          tema: "Logaritmos",
+          pergunta: "Calcula o valor de log₂(32) + log₃(9).",
+          opcoes: ["6", "7", "8", "5"],
+          correta: 1,
+        },
+        {
+          tema: "Geometria",
+          pergunta:
+            "Um triângulo retângulo tem catetos medindo 6 cm e 8 cm. Quanto mede a sua hipotenusa?",
+          opcoes: ["12 cm", "14 cm", "10 cm", "9 cm"],
+          correta: 2,
+        },
+        {
+          tema: "Probabilidades",
+          pergunta:
+            "Ao lançar um dado comum de 6 faces, qual é a probabilidade de sair um número primo?",
+          opcoes: ["1/6", "1/3", "2/3", "1/2"],
+          correta: 3,
+        },
+      ];
+
+      let indiceAtual = 0;
+      let respostasUsuario = new Array(questoes.length).fill(null);
+
+      // Mostra a questão atual no ecrã
+      function carregarQuestao() {
+        const q = questoes[indiceAtual];
+        document.getElementById("numero-questao").textContent =
+          `Questão ${indiceAtual + 1} de ${questoes.length}`;
+        document.querySelector(".etiqueta-tema").textContent = q.tema;
+        document.getElementById("texto-pergunta").textContent = q.pergunta;
+
+        const containerOpcoes = document.getElementById("lista-opcoes");
+        containerOpcoes.innerHTML = "";
+
+        const letras = ["A", "B", "C", "D"];
+
+        q.opcoes.forEach((textoOpcao, i) => {
+          const selecionada =
+            respostasUsuario[indiceAtual] === i ? "selecionada" : "";
+          containerOpcoes.innerHTML += `
+            <button type="button" class="opcao-item ${selecionada}" onclick="escolherOpcao(${i})">
+              <span class="letra-opcao">${letras[i]}</span>
+              <span>${textoOpcao}</span>
+            </button>
+          `;
+        });
+
+        // Controla botões Anterior e Próxima
+        document.getElementById("btn-anterior").disabled = indiceAtual === 0;
+        document.getElementById("btn-proxima").textContent =
+          indiceAtual === questoes.length - 1 ? "Concluir ✓" : "Próxima →";
+
+        atualizarMapa();
+      }
+
+      // Guarda a resposta escolhida
+      function escolherOpcao(indiceOpcao) {
+        respostasUsuario[indiceAtual] = indiceOpcao;
+        carregarQuestao();
+      }
+
+      // Avança ou recua nas perguntas
+      function mudarQuestao(direcao) {
+        if (direcao === 1 && indiceAtual === questoes.length - 1) {
+          finalizarProva();
+          return;
+        }
+        indiceAtual += direcao;
+        carregarQuestao();
+      }
+
+      // Desenha os quadrados numerados na direita
+      function atualizarMapa() {
+        const grade = document.getElementById("grade-numeros");
+        grade.innerHTML = "";
+
+        questoes.forEach((_, i) => {
+          let classe = "numero-mapa";
+          if (i === indiceAtual) classe += " atual";
+          else if (respostasUsuario[i] !== null) classe += " respondida";
+
+          grade.innerHTML += `
+            <button type="button" class="${classe}" onclick="irParaQuestao(${i})">
+              ${i + 1}
+            </button>
+          `;
+        });
+      }
+
+      function irParaQuestao(i) {
+        indiceAtual = i;
+        carregarQuestao();
+      }
+
+      // Calcula a nota de 0 a 20 valores e mostra o resultado
+      function finalizarProva() {
+        let acertos = 0;
+        questoes.forEach((q, i) => {
+          if (respostasUsuario[i] === q.correta) {
+            acertos++;
+          }
+        });
+
+        const nota = ((acertos / questoes.length) * 20)
+          .toFixed(1)
+          .replace(".", ",");
+        document.getElementById("resumo-acertos").textContent =
+          `Acertaste ${acertos} de ${questoes.length} questões.`;
+        document.getElementById("nota-valores").textContent =
+          `${nota} / 20 valores`;
+        document.getElementById("modal-resultado").style.display = "flex";
+      }
+
+      // Temporizador de 45 minutos
+      let segundosRestantes = 45 * 60;
+      setInterval(() => {
+        if (segundosRestantes <= 0) {
+          finalizarProva();
+          return;
+        }
+        segundosRestantes--;
+        const min = String(Math.floor(segundosRestantes / 60)).padStart(2, "0");
+        const seg = String(segundosRestantes % 60).padStart(2, "0");
+        document.getElementById("cronometro").textContent = `${min}:${seg}`;
+      }, 1000);
+
+      // Inicia a primeira questão
+      carregarQuestao();
+    </script>
+  </body>
+</html>

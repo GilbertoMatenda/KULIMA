@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulados - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <!-- Fundo escuro para menu no telemóvel -->
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <!-- Menu Lateral (com "Simulados" ativo) -->
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="dashboard.html" class="item-menu"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="#" class="item-menu"
+            ><span class="simbolo">±</span> Exercícios</a
+          >
+          <a href="simulados.html" class="item-menu ativo"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <!-- Barra Superior -->
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Pesquisar conteúdos, matérias..." />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="conteudo">
+      <!-- Cabeçalho -->
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">PREPARAÇÃO PRÁTICA</span>
+          <h1>Simulados</h1>
+          <p>
+            Testa os teus conhecimentos em condições semelhantes ao exame real.
+          </p>
+        </div>
+        <a href="#" class="botao-principal">Iniciar simulado rápido →</a>
+      </section>
+
+      <!-- Banner Azul Escuro (Desafio da Semana) -->
+      <section class="banner-desafio">
+        <div class="desafio-esquerda">
+          <div class="icone-desafio">◫</div>
+          <div>
+            <span class="etiqueta-desafio">DESAFIO DA SEMANA</span>
+            <h2>Simulado multidisciplinar</h2>
+            <p>50 questões • 120 minutos • Todas as matérias</p>
+          </div>
+        </div>
+        <a href="#" class="botao-branco">Começar desafio</a>
+      </section>
+
+      <!-- Barra de Filtros -->
+      <section class="barra-filtros">
+        <select
+          id="filtro-mat"
+          class="seletor-filtro"
+          onchange="filtrarSimulados()"
+        >
+          <option value="todas">Todas as matérias</option>
+          <option value="matematica">Matemática</option>
+          <option value="fisica">Física</option>
+          <option value="portugues">Português</option>
+          <option value="quimica">Química</option>
+        </select>
+
+        <select
+          id="filtro-niv"
+          class="seletor-filtro"
+          onchange="filtrarSimulados()"
+        >
+          <option value="todos">Todos os níveis</option>
+          <option value="basico">Básico</option>
+          <option value="intermedio">Intermédio</option>
+          <option value="avancado">Avançado</option>
+        </select>
+
+        <select class="seletor-filtro">
+          <option>Mais recentes</option>
+          <option>Mais populares</option>
+        </select>
+      </section>
+
+      <!-- Lista de Simulados -->
+      <section class="lista-simulados">
+        <!-- 1. Matemática -->
+        <div
+          class="cartao-simulado"
+          data-materia="matematica"
+          data-nivel="intermedio"
+        >
+          <div class="simulado-esquerda">
+            <div class="icone-materia fundo-azul">±</div>
+            <div>
+              <span class="categoria-simulado">MATEMÁTICA</span>
+              <h3>Simulado geral de Matemática</h3>
+              <div class="detalhes-simulado">
+                <span>◫ 40 questões</span>
+                <span>◷ 90 min</span>
+                <span class="selo-nivel nivel-intermedio">Intermédio</span>
+              </div>
+            </div>
+          </div>
+          <!--  <a href="prova.html" class="botao-iniciar-simulado"
+            >Iniciar simulado →</a-->
+          >
+          <a href="#" class="botao-iniciar-simulado">Iniciar simulado →</a>
+        </div>
+
+        <!-- 2. Física -->
+        <div
+          class="cartao-simulado"
+          data-materia="fisica"
+          data-nivel="intermedio"
+        >
+          <div class="simulado-esquerda">
+            <div class="icone-materia fundo-roxo">⚛</div>
+            <div>
+              <span class="categoria-simulado">FÍSICA</span>
+              <h3>Mecânica e Cinemática</h3>
+              <div class="detalhes-simulado">
+                <span>◫ 30 questões</span>
+                <span>◷ 60 min</span>
+                <span class="selo-nivel nivel-intermedio">Intermédio</span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="botao-iniciar-simulado">Iniciar simulado →</a>
+        </div>
+
+        <!-- 3. Português -->
+        <div
+          class="cartao-simulado"
+          data-materia="portugues"
+          data-nivel="avancado"
+        >
+          <div class="simulado-esquerda">
+            <div class="icone-materia fundo-verde">文</div>
+            <div>
+              <span class="categoria-simulado">PORTUGUÊS</span>
+              <h3>Interpretação e Gramática</h3>
+              <div class="detalhes-simulado">
+                <span>◫ 35 questões</span>
+                <span>◷ 75 min</span>
+                <span class="selo-nivel nivel-avancado">Avançado</span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="botao-iniciar-simulado">Iniciar simulado →</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+
+      // Filtro por matéria e por nível de dificuldade
+      function filtrarSimulados() {
+        const mat = document.getElementById("filtro-mat").value;
+        const niv = document.getElementById("filtro-niv").value;
+        const itens = document.querySelectorAll(".cartao-simulado");
+
+        itens.forEach(function (item) {
+          const itemMat = item.getAttribute("data-materia");
+          const itemNiv = item.getAttribute("data-nivel");
+
+          const okMat = mat === "todas" || itemMat === mat;
+          const okNiv = niv === "todos" || itemNiv === niv;
+
+          if (okMat && okNiv) {
+            item.style.display = "flex";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

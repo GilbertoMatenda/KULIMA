@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matérias e Conteúdos - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <!-- Fundo escuro para menu no telemóvel -->
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <!-- Menu Lateral (igual ao dashboard, mas com "Matérias" ativo) -->
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="dashboard.html" class="item-menu"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu ativo"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="#" class="item-menu"
+            ><span class="simbolo">±</span> Exercícios</a
+          >
+          <a href="simulados.html" class="item-menu"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <!-- Barra Superior -->
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Pesquisar conteúdos, matérias..." />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="conteudo">
+      <!-- Cabeçalho da Biblioteca -->
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">BIBLIOTECA DE ESTUDO</span>
+          <h1>Matérias e conteúdos</h1>
+          <p>
+            Explora os tópicos, retoma o teu estudo e acompanha o progresso.
+          </p>
+        </div>
+      </section>
+
+      <!-- Barra de Pesquisa e Filtros -->
+      <section class="barra-filtros">
+        <div class="busca-materia">
+          <span class="lupa">⌕</span>
+          <input
+            type="text"
+            id="pesquisa-materia"
+            placeholder="Pesquisar matéria ou tópico"
+            onkeyup="filtrarMaterias()"
+          />
+        </div>
+
+        <select
+          id="filtro-disciplina"
+          class="seletor-filtro"
+          onchange="filtrarMaterias()"
+        >
+          <option value="todas">Todas as matérias</option>
+          <option value="matematica">Matemática</option>
+          <option value="fisica">Física</option>
+          <option value="quimica">Química</option>
+          <option value="portugues">Português</option>
+          <option value="historia">História</option>
+          <option value="geografia">Geografia</option>
+        </select>
+
+        <select id="filtro-estado" class="seletor-filtro">
+          <option value="todos">Todos os estados</option>
+          <option value="andamento">Em andamento</option>
+          <option value="concluido">Concluído</option>
+        </select>
+      </section>
+
+      <!-- Grade das 6 Matérias -->
+      <section class="grade-materias">
+        <!-- 1. Matemática -->
+        <div class="cartao-materia" data-materia="matematica">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-azul">±</div>
+              <span class="etiqueta-conteudos">28 conteúdos</span>
+            </div>
+            <h3>Matemática</h3>
+            <p>Álgebra, funções, geometria e estatística.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>72%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 72%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+
+        <!-- 2. Física -->
+        <div class="cartao-materia" data-materia="fisica">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-roxo">⚛</div>
+              <span class="etiqueta-conteudos">22 conteúdos</span>
+            </div>
+            <h3>Física</h3>
+            <p>Mecânica, eletricidade, ondas e óptica.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>48%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 48%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+
+        <!-- 3. Química -->
+        <div class="cartao-materia" data-materia="quimica">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-verde">⚗</div>
+              <span class="etiqueta-conteudos">24 conteúdos</span>
+            </div>
+            <h3>Química</h3>
+            <p>Química geral, orgânica e soluções.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>31%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 31%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+
+        <!-- 4. Português -->
+        <div class="cartao-materia" data-materia="portugues">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-vermelho">文</div>
+              <span class="etiqueta-conteudos">20 conteúdos</span>
+            </div>
+            <h3>Português</h3>
+            <p>Gramática, interpretação e produção textual.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>64%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 64%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+
+        <!-- 5. História -->
+        <div class="cartao-materia" data-materia="historia">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-laranja">🏛</div>
+              <span class="etiqueta-conteudos">18 conteúdos</span>
+            </div>
+            <h3>História</h3>
+            <p>História de Angola, África e do mundo.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>18%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 18%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+
+        <!-- 6. Geografia -->
+        <div class="cartao-materia" data-materia="geografia">
+          <div>
+            <div class="topo-materia">
+              <div class="icone-materia fundo-ciano">🌐</div>
+              <span class="etiqueta-conteudos">16 conteúdos</span>
+            </div>
+            <h3>Geografia</h3>
+            <p>Espaço angolano, economia e ambiente.</p>
+          </div>
+
+          <div class="rodape-materia">
+            <div class="linha-progresso">
+              <span>O teu progresso</span>
+              <strong>40%</strong>
+            </div>
+            <div class="trilho-barra">
+              <div class="preenchimento-barra" style="width: 40%"></div>
+            </div>
+            <a href="#" class="botao-abrir-materia">Abrir matéria →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+
+      // Filtro simples por texto e por matéria selecionada
+      function filtrarMaterias() {
+        const texto = document
+          .getElementById("pesquisa-materia")
+          .value.toLowerCase();
+        const disciplina = document.getElementById("filtro-disciplina").value;
+        const cartoes = document.querySelectorAll(".cartao-materia");
+
+        cartoes.forEach(function (cartao) {
+          const conteudo = cartao.textContent.toLowerCase();
+          const materia = cartao.getAttribute("data-materia");
+
+          const bateTexto = conteudo.includes(texto);
+          const bateMateria = disciplina === "todas" || materia === disciplina;
+
+          if (bateTexto && bateMateria) {
+            cartao.style.display = "flex";
+          } else {
+            cartao.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

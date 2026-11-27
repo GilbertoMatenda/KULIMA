@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Progresso - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="dashboard.html" class="item-menu"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="simulados.html" class="item-menu"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu ativo"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Pesquisar conteúdos, matérias..." />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">ESTATÍSTICAS E EVOLUÇÃO</span>
+          <h1>Meu progresso</h1>
+          <p>
+            Acompanha o teu desempenho por disciplina e o histórico de simulados
+            realizados.
+          </p>
+        </div>
+      </section>
+
+      <!-- Resumo de Desempenho -->
+      <section class="grade-resumo">
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-azul">✓</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Questões resolvidas</span>
+            <strong class="valor">340</strong>
+            <span class="detalhe-verde">78% de acerto</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-verde">▲</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Melhor matéria</span>
+            <strong class="valor">Matemática</strong>
+            <span class="detalhe-verde">Média: 17,2 valores</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-laranja">!</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Ponto a reforçar</span>
+            <strong class="valor">Química</strong>
+            <span class="detalhe-cinza">Média: 11,5 valores</span>
+          </div>
+        </div>
+
+        <div class="cartao-resumo">
+          <div class="icone-resumo fundo-roxo">◷</div>
+          <div class="dados-resumo">
+            <span class="rotulo">Tempo total de estudo</span>
+            <strong class="valor">18h 40m</strong>
+            <span class="detalhe-cinza">Este mês</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabela de Histórico de Simulados -->
+      <section class="painel-branco">
+        <div class="topo-painel">
+          <div>
+            <h3>Histórico de simulados</h3>
+            <p>Resultados obtidos nas últimas provas</p>
+          </div>
+        </div>
+
+        <div class="tabela-responsiva">
+          <table class="tabela-historico">
+            <thead>
+              <tr>
+                <th>Simulado</th>
+                <th>Matéria</th>
+                <th>Data</th>
+                <th>Acertos</th>
+                <th>Nota</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simulado geral de Matemática</strong></td>
+                <td>Matemática</td>
+                <td>25/11/2026</td>
+                <td>32 / 40</td>
+                <td><span class="selo-nivel nivel-basico">16,0 val.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Mecânica e Cinemática</strong></td>
+                <td>Física</td>
+                <td>22/11/2026</td>
+                <td>21 / 30</td>
+                <td>
+                  <span class="selo-nivel nivel-intermedio">14,0 val.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Interpretação e Gramática</strong></td>
+                <td>Português</td>
+                <td>19/11/2026</td>
+                <td>28 / 35</td>
+                <td><span class="selo-nivel nivel-basico">16,0 val.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Química Orgânica Básica</strong></td>
+                <td>Química</td>
+                <td>15/11/2026</td>
+                <td>14 / 25</td>
+                <td>
+                  <span class="selo-nivel nivel-avancado">11,2 val.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+    </script>
+  </body>
+</html>

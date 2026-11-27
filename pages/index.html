@@ -4,12 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="/KULIMA/styles/style.css" />
+    <link rel="stylesheet" href="/styles/style.css" />
   </head>
   <body>
     <header class="navbar">
       <div class="navbar-logo">
-        <a href="#">Logo</a>
+        <div class="logo">
+          <div class="logo-icone">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <div class="logo-texto">KULIMA</div>
+        </div>
       </div>
       <nav class="nav-links">
         <a href="#">Início</a>
@@ -19,8 +36,9 @@
         <a href="#">Sobre</a>
       </nav>
       <div>
-        <button class="entrar">Entrar</button>
-        <button class="criar">Criar Conta</button>
+          <button type="button" class="entrar" onclick="abrirLogin()">Entrar</button>
+          <button type="button" class="criar" onclick="abrirCadastro()">Criar Conta</button>
+
       </div>
     </header>
     <section class="primeiro">
@@ -45,30 +63,314 @@
         os teus <br />resultados.
       </p>
 
-      <div class="cards-container">
-        <div class="card">
-          <h3>Estudo por matéria</h3>
-          <p>Conteúdos organizados por temas e nível de dificuldade.</p>
-          <a href="#" class="card-btn">Saiba Mais</a>
-        </div>
-        <div class="card">
-          <h3>Simulados realistas</h3>
-          <p>Testes preparatórios inspirados nos exames de acesso.</p>
-          <a href="#" class="card-btn">Saiba Mais</a>
+            <div class="cards-container">
+        <div class="cards">
+          <div>
+            <div class="card-icone azul">📖</div>
+            <h3>Estudo por matéria</h3>
+            <p>Conteúdos organizados por temas e nível de dificuldade.</p>
+          </div>
+          <a href="#" class="card-btn">Saber mais →</a>
         </div>
 
-        <div class="card">
-          <h3>Explicações claras</h3>
-          <p>Soluções detalhadas para aprender com cada questão.</p>
-          <a href="#" class="card-btn">Saiba Mais</a>
+        <div class="cards">
+          <div>
+            <div class="card-icone roxo">📝</div>
+            <h3>Simulados realistas</h3>
+            <p>Testes preparatórios inspirados nos exames de acesso.</p>
+          </div>
+          <a href="#" class="card-btn">Saber mais →</a>
         </div>
 
-        <div class="card">
-          <h3>Acompanhamento</h3>
-          <p>Resultados, evolução e recomendações personalizadas.</p>
-          <a href="#" class="card-btn">Saiba Mais</a>
+        <div class="cards">
+          <div>
+            <div class="card-icone amarelo">💡</div>
+            <h3>Explicações claras</h3>
+            <p>Soluções detalhadas para aprender com cada questão.</p>
+          </div>
+          <a href="#" class="card-btn">Saber mais →</a>
+        </div>
+
+        <div class="cards">
+          <div>
+            <div class="card-icone verde">📊</div>
+            <h3>Acompanhamento</h3>
+            <p>Resultados, evolução e recomendações personalizadas.</p>
+          </div>
+          <a href="#" class="card-btn">Saber mais →</a>
         </div>
       </div>
+
     </section>
+    <section class="terceira">
+      <div class="cont">
+        <h2 >Conteúdos completos</h2>
+        <span>Escolhe uma matéria</span>
+        <p>Aprende ao teu ritmo, do essencial ao avançado.</p>
+        
+      </div>
+      <div class="container-materias">
+        <div class="card">
+            <div class="card-topo">
+                <div class="icone azul">+-</div>
+                <div class="info">
+                    <h3>Matemática</h3>
+                    <p>Álgebra, funções, geometria e estatística.</p>
+                </div>
+            </div>
+            <div class="card-rodape">
+                <span>28 conteúdos</span>
+                <button class="btn-seta">→</button>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <div class="card-topo">
+                <div class="icone roxo">⚛</div>
+                <div class="info">
+                    <h3>Física</h3>
+                    <p>Mecânica, eletricidade, ondas e óptica.</p>
+                </div>
+            </div>
+            <div class="card-rodape">
+                <span>22 conteúdos</span>
+                <button class="btn-seta">→</button>
+            </div>
+        </div>
+
+        
+      <div class="card">
+  <div class="card-topo">
+    <div class="icone verde">🧪</div>
+    <div class="info">
+      <h3>Química</h3>
+      <p>Química geral, orgânica e soluções.</p>
+    </div>
+  </div>
+  <div class="card-rodape">
+    <span>24 conteúdos</span>
+    <button class="btn-seta">→</button>
+  </div>
+</div>
+
+
+        
+        <div class="card">
+            <div class="card-topo">
+                <div class="icone vermelho">文</div>
+                <div class="info">
+                    <h3>Português</h3>
+                    <p>Gramática, interpretação e produção textual.</p>
+                </div>
+            </div>
+            <div class="card-rodape">
+                <span>20 conteúdos</span>
+                <button class="btn-seta">→</button>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <div class="card-topo">
+                <div class="icone amarelo">🏛</div>
+                <div class="info">
+                    <h3>História</h3>
+                    <p>História de Angola, África e do mundo.</p>
+                </div>
+            </div>
+            <div class="card-rodape">
+                <span>18 conteúdos</span>
+                <button class="btn-seta">→</button>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <div class="card-topo">
+                <div class="icone ciano">🌐</div>
+                <div class="info">
+                    <h3>Geografia</h3>
+                    <p>Espaço angolano, economia e ambiente.</p>
+                </div>
+            </div>
+            <div class="card-rodape">
+                <span>16 conteúdos</span>
+                <button class="btn-seta">→</button>
+            </div>
+        </div>
+      
+    </section>
+      <div class="dv">
+        <div class="infs">
+          <h3 class="h3azul">O TEU FUTURO COMEÇA AGORA</h3>
+          <span>O teu objetivo é entrar no ensino superior?</span>
+          <p>Começa hoje a tua preparação e acompanha cada passo do teu progresso</p>
+        </div>
+        <div>
+          <button type="button" class="btn-cm" onclick="abrirCadastro()">Criar conta grátis →</button>
+       </div>
+
+      </div>
+       </section>
+     <footer class="footer">
+  <div class="footer-container">
+    
+    
+    <div class="footer-col">
+      <div class="footer-logo">
+        <span class="logo-icon">🎓</span>
+        <div>
+          <strong>KULIMA</strong>
+          <small>ANGOLA</small>
+        </div>
+      </div>
+      <p>A plataforma de preparação para o acesso ao ensino superior em Angola.</p>
+    </div> 
+
+    
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#">Matérias</a></li>
+        <li><a href="#">Simulados</a></li>
+        <li><a href="#">Explicações</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="footer-col">
+      <h4>Suporte</h4>
+      <ul>
+        <li><a href="#">Centro de ajuda</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Termos de uso</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="footer-col">
+      <h4>Segue-nos</h4>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+    
+    <!-- MODAL DE LOGIN -->
+  
+    <div id="janela-login" class="fundo-escuro" onclick="fecharFora(event)">
+      <div class="caixa-login">
+        
+        <div class="marca-login">
+          <span class="icone-chapeu">🎓</span>
+          <span class="nome-marca">KULIMA</span>
+        </div>
+
+        <h2>Bem-vindo de volta</h2>
+        <p class="texto-ajuda">Continua a tua preparação para o ensino superior.</p>
+
+        <form action="dashboard.html" method="GET">
+          <div class="grupo-campo">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" placeholder="nome@exemplo.com" required />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="login-senha">Palavra-passe</label>
+            <input type="password" id="login-senha" name="password" placeholder="A tua palavra-passe" required />
+          </div>
+
+          <button type="submit" class="botao-confirmar">Entrar na Plataforma →</button>
+        </form>
+
+        <p class="link-cadastro">
+          Ainda não tens conta? 
+          <a href="#" onclick="trocarParaCadastro(event)">Criar conta grátis</a>
+        </p>
+
+      </div>
+    </div>
+
+    
+    <!-- MODAL DE CADASTRO -->
+  
+    <div id="janela-cadastro" class="fundo-escuro" onclick="fecharFora(event)">
+      <div class="caixa-login">
+        
+        <div class="marca-login">
+          <span class="icone-chapeu">🎓</span>
+          <span class="nome-marca">KULIMA</span>
+        </div>
+
+        <h2>Cria a tua conta</h2>
+        <p class="texto-ajuda">Começa hoje a preparar o teu futuro.</p>
+
+        <form action="dashboard.html" method="GET">
+          <div class="grupo-campo">
+            <label for="cadastro-nome">Nome completo</label>
+            <input type="text" id="cadastro-nome" name="nome" placeholder="Ex: João Manuel" required />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cadastro-email">Email</label>
+            <input type="email" id="cadastro-email" name="email" placeholder="nome@exemplo.com" required />
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cadastro-senha">Palavra-passe</label>
+            <input type="password" id="cadastro-senha" name="password" placeholder="Cria uma palavra-passe" required />
+          </div>
+
+          <button type="submit" class="botao-confirmar">Criar conta →</button>
+        </form>
+
+        <p class="link-cadastro">
+          Já tens uma conta? 
+          <a href="#" onclick="trocarParaLogin(event)">Entrar</a>
+        </p>
+
+      </div>
+    </div>
+
+  
+    <!-- JAVASCRIPT DOS DOIS MODAIS    -->
+    
+    <script>
+      function abrirLogin() {
+        document.getElementById('janela-login').style.display = 'flex';
+      }
+
+      function abrirCadastro() {
+        document.getElementById('janela-cadastro').style.display = 'flex';
+      }
+
+      // Fecha qualquer um dos modais ao clicar no fundo escuro
+      function fecharFora(evento) {
+        if (evento.target.id === 'janela-login' || evento.target.id === 'janela-cadastro') {
+          evento.target.style.display = 'none';
+        }
+      }
+
+      // Alterna do Login para o Cadastro
+      function trocarParaCadastro(evento) {
+        evento.preventDefault();
+        document.getElementById('janela-login').style.display = 'none';
+        document.getElementById('janela-cadastro').style.display = 'flex';
+      }
+
+      // Alterna do Cadastro para o Login
+      function trocarParaLogin(evento) {
+        evento.preventDefault();
+        document.getElementById('janela-cadastro').style.display = 'none';
+        document.getElementById('janela-login').style.display = 'flex';
+      }
+    </script>
   </body>
 </html>
+

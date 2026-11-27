@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu Perfil - KULIMA</title>
+    <link rel="stylesheet" href="/styles/dash.css" />
+  </head>
+  <body>
+    <div id="fundo-mobile" class="fundo-mobile" onclick="fecharMenu()"></div>
+
+    <aside id="menu-lateral" class="menu-lateral">
+      <div>
+        <div class="marca">
+          <div class="marca-caixa">K</div>
+          <span class="marca-nome">KULIMA</span>
+        </div>
+
+        <span class="titulo-secao">MENU PRINCIPAL</span>
+        <nav class="lista-menu">
+          <a href="dashboard.html" class="item-menu"
+            ><span class="simbolo">⊞</span> Visão geral</a
+          >
+          <a href="materias.html" class="item-menu"
+            ><span class="simbolo">▤</span> Matérias</a
+          >
+          <a href="simulados.html" class="item-menu"
+            ><span class="simbolo">◫</span> Simulados</a
+          >
+          <a href="explicacoes.html" class="item-menu"
+            ><span class="simbolo">◈</span> Explicações</a
+          >
+          <a href="progresso.html" class="item-menu"
+            ><span class="simbolo">▥</span> Meu progresso</a
+          >
+          <a href="perfil.html" class="item-menu ativo"
+            ><span class="simbolo">◯</span> Meu perfil</a
+          >
+        </nav>
+      </div>
+
+      <div>
+        <div class="caixa-ajuda">
+          <span class="simbolo-ajuda">?</span>
+          <h4>Precisas de ajuda?</h4>
+          <p>Consulta o nosso guia de estudo.</p>
+          <a href="#" class="link-ajuda">Ver guia</a>
+        </div>
+        <a href="index.html" class="botao-sair">→ Terminar sessão</a>
+      </div>
+    </aside>
+
+    <header class="barra-topo">
+      <div class="topo-esquerda">
+        <button type="button" class="botao-mobile" onclick="abrirMenu()">
+          ☰
+        </button>
+        <div class="campo-busca">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Pesquisar conteúdos, matérias..." />
+        </div>
+      </div>
+
+      <div class="topo-direita">
+        <div class="aviso-numero">2</div>
+        <div class="perfil-usuario">
+          <div class="iniciais">GM</div>
+          <div class="info-usuario">
+            <strong>Gilberto Matenda</strong>
+            <span>Candidato</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="cabecalho-painel">
+        <div>
+          <span class="data-texto">DEFINIÇÕES DA CONTA</span>
+          <h1>Meu perfil</h1>
+          <p>
+            Gere os teus dados pessoais e o teu objetivo de ingresso no ensino
+            superior.
+          </p>
+        </div>
+      </section>
+
+      <section class="grade-perfil">
+        <!-- Cartão Esquerdo: Resumo do Estudante -->
+        <div class="painel-branco cartao-identidade">
+          <div class="iniciais-grande">GM</div>
+          <h3>Gilberto Matenda</h3>
+          <span class="subtitulo-perfil">Candidato ao Ensino Superior</span>
+          <p class="provincia-perfil">Luanda, Angola</p>
+
+          <div class="resumo-meta">
+            <div>
+              <span>Curso pretendido</span>
+              <strong>Engenharia Informática</strong>
+            </div>
+            <div>
+              <span>Instituição alvo</span>
+              <strong>UAN / ISPTEC</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Direito: Formulário de Edição -->
+        <div class="painel-branco">
+          <div class="topo-painel">
+            <div>
+              <h3>Informações pessoais</h3>
+              <p>Atualiza os dados da tua conta</p>
+            </div>
+          </div>
+
+          <form action="#" method="POST" onsubmit="avisarSalvo(event)">
+            <div class="grade-campos">
+              <div class="campo-perfil">
+                <label for="perfil-nome">Nome completo</label>
+                <input
+                  type="text"
+                  id="perfil-nome"
+                  name="nome"
+                  value="Gilberto Matenda"
+                  required
+                />
+              </div>
+
+              <div class="campo-perfil">
+                <label for="perfil-email">Email</label>
+                <input
+                  type="email"
+                  id="perfil-email"
+                  name="email"
+                  value="gilberto@kulima.ao"
+                  required
+                />
+              </div>
+
+              <div class="campo-perfil">
+                <label for="perfil-curso">Curso pretendido</label>
+                <input
+                  type="text"
+                  id="perfil-curso"
+                  name="curso"
+                  value="Engenharia Informática"
+                />
+              </div>
+
+              <div class="campo-perfil">
+                <label for="perfil-provincia">Província</label>
+                <select id="perfil-provincia" name="provincia">
+                  <option selected>Luanda</option>
+                  <option>Benguela</option>
+                  <option>Huíla</option>
+                  <option>Huambo</option>
+                  <option>Cabinda</option>
+                  <option>Outra</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rodape-perfil">
+              <span id="aviso-salvo" class="aviso-salvo"
+                >✓ Alterações guardadas com sucesso!</span
+              >
+              <button type="submit" class="botao-principal">
+                Guardar alterações
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function abrirMenu() {
+        document.getElementById("menu-lateral").classList.add("aberto");
+        document.getElementById("fundo-mobile").classList.add("ativo");
+      }
+
+      function fecharMenu() {
+        document.getElementById("menu-lateral").classList.remove("aberto");
+        document.getElementById("fundo-mobile").classList.remove("ativo");
+      }
+
+      function avisarSalvo(evento) {
+        evento.preventDefault();
+        document.getElementById("aviso-salvo").style.display = "inline-block";
+      }
+    </script>
+  </body>
+</html>
